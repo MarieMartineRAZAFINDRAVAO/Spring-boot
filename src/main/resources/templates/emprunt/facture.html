@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Facture d'emprunt</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @media print { .no-print { display: none; } }
+        body { background: #f1f5f9; padding: 2rem; }
+        .invoice-card { border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .invoice-header { background: #0f172a; color: white; border-radius: 20px 20px 0 0; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card invoice-card">
+        <div class="card-header invoice-header">
+            <h3 class="mb-0"><i class="fas fa-file-invoice"></i> Facture de retour</h3>
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-sm-6">
+                    <p><strong>N° emprunt :</strong> <span th:text="${emprunt.idemprunt}"></span></p>
+                    <p><strong>Adhérent :</strong> <span th:text="${emprunt.adherent.nomadh} + ' ' + ${emprunt.adherent.prenomadh}"></span></p>
+                </div>
+                <div class="col-sm-6 text-sm-end">
+                    <p><strong>Date émission :</strong> <span th:text="${#temporals.format(emprunt.dateretoureelle, 'dd/MM/yyyy')}"></span></p>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-12">
+                    <p><strong>Livre :</strong> <span th:text="${emprunt.livre.titrelivre}"></span></p>
+                    <p><strong>Date d'emprunt :</strong> <span th:text="${#temporals.format(emprunt.dateemprunt, 'dd/MM/yyyy')}"></span></p>
+                    <p><strong>Retour prévu :</strong> <span th:text="${#temporals.format(emprunt.dateretourprevue, 'dd/MM/yyyy')}"></span></p>
+                    <p><strong>Retour effectué :</strong> <span th:text="${#temporals.format(emprunt.dateretoureelle, 'dd/MM/yyyy')}"></span></p>
+                    <p><strong>Statut :</strong> <span class="badge bg-success">Terminé</span></p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center mt-3">
+                <p class="text-muted">Merci de votre retour !</p>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-4 no-print">
+        <button onclick="window.print()" class="btn btn-primary"><i class="fas fa-print"></i> Imprimer</button>
+        <button onclick="window.close()" class="btn btn-secondary"><i class="fas fa-times"></i> Fermer</button>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

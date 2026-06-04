@@ -1,0 +1,8 @@
+/* Styles spécifiques pour la page adhérents */
+.card-header {
+    font-weight: bold;
+}
+
+.table-responsive {
+    margin-top: 20px;
+}

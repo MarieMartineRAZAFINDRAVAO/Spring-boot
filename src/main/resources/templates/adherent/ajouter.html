@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter / Modifier un adhérent</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+<!-- Sidebar mainty -->
+<div class="sidebar">
+    <div class="sidebar-header">
+        <h4><i class="fas fa-book-open"></i> Bibliothèque</h4>
+    </div>
+    <nav>
+        <a href="/" class="nav-link-custom"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="/adherents" class="nav-link-custom active"><i class="fas fa-users"></i> Adhérents</a>
+        <a href="#" class="nav-link-custom"><i class="fas fa-tags"></i> Catégories</a>
+        <a href="#" class="nav-link-custom"><i class="fas fa-exchange-alt"></i> Emprunts</a>
+    </nav>
+    <div style="position: absolute; bottom: 2rem; width: 100%; padding: 0 1.5rem;">
+        <hr style="border-color:#1e293b">
+        <a href="#" class="nav-link-custom"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+    </div>
+</div>
+
+<!-- Contenu principal -->
+<div class="main-content">
+    <!-- Top bar "Mon compte" mainty -->
+    <div class="top-bar">
+        <div class="dropdown">
+           <!-- <button class="btn dropdown-toggle-custom" data-bs-toggle="dropdown">
+                <i class="fas fa-user-cog"></i> Mon compte
+            </button>-->
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#"><i class="fas fa-sliders-h"></i> Paramètres</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Carte formulaire (titre mainty) -->
+    <div class="card-dark">
+        <div class="card-header">
+            <i class="fas fa-user-plus me-2"></i>
+            <span th:if="${adherent.idadh == null}">Ajouter un adhérent</span>
+            <span th:if="${adherent.idadh != null}">Modifier un adhérent</span>
+        </div>
+        <div class="card-body">
+            <form id="adherentForm" th:action="@{/adherents/save}" th:object="${adherent}" method="post">
+                <input type="hidden" th:field="*{idadh}">
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="form-label">Nom <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control form-control-custom" id="nom" th:field="*{nomadh}" required>
+                        <div class="invalid-feedback">Le nom ne doit contenir que des lettres et commencer par une majuscule.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Prénom <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control form-control-custom" id="prenom" th:field="*{prenomadh}" required>
+                        <div class="invalid-feedback">Le prénom ne doit contenir que des lettres et commencer par une majuscule.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Adresse</label>
+                        <input type="text" class="form-control form-control-custom" th:field="*{adrsadh}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Téléphone</label>
+                        <input type="text" class="form-control form-control-custom" id="tel" th:field="*{teladh}" placeholder="ex: 0341234567">
+                        <div class="invalid-feedback">Téléphone invalide : 10 chiffres, commence par 033, 034 ou 038.</div>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">Carrière (date naissance / fonction)</label>
+                        <input type="text" class="form-control form-control-custom" th:field="*{carriereadh}">
+                    </div>
+                </div>
+
+                <div class="mt-5 d-flex gap-3">
+                    <button type="submit" class="btn btn-primary-custom px-5">
+                        <i th:if="${adherent.idadh == null}" class="fas fa-save"></i>
+                        <i th:if="${adherent.idadh != null}" class="fas fa-check-circle"></i>
+                        <span th:if="${adherent.idadh == null}">Enregistrer</span>
+                        <span th:if="${adherent.idadh != null}">Valider</span>
+                    </button>
+                    <a href="/adherents" class="btn btn-outline-secondary rounded-pill px-4">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>
